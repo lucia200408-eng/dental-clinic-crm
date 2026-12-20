@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clínica Dental Sonrisa — CRM (Single Source of Truth)
 
-## Getting Started
+Individual project for **Data-Driven Marketing 2026-27**. A working, publicly deployed CRM built from scratch using **Next.js**, **Supabase (PostgreSQL)**, and **Vercel**.
 
-First, run the development server:
+All data in this project is 100% synthetic (invented).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key Results
+- **392 source rows** ingested from 3 disconnected systems:
+  - `source_web_forms`: 172 rows
+  - `source_appointments`: 120 rows (no email)
+  - `source_billing`: 100 rows (no name or phone)
+- **160 unique contacts** resolved in the master `contact` table.
+- **12,895 €** total billing linked to customer profiles.
+- **10 ambiguous cases** flagged in `identity_review_queue` (two emails sharing the same phone number).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Documentation
+- [Data Model & Identity Resolution](docs/DATA_MODEL.md)
+- [Activation Plan](docs/ACTIVATION.md)
+- [AI Usage Log](docs/AI_LOG.md)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Repository Structure
+- `data/` — Synthetic CSV source files (`web_forms.csv`, `appointments.csv`, `billing.csv`)
+- `scripts_generate_data.mjs` — Generates the CSVs with injected defects
+- `scripts_load_data.mjs` — Loads the CSVs into Supabase
+- `scripts_resolve_identities.mjs` — Normalization & 5-pass Identity Resolution pipeline
+- `app/page.tsx` — Live CRM dashboard UI
