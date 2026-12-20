@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ngkgvcdohgbzarabzosu.supabase.co",
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5na2d2Y2RvaGdiemFyYWJ6b3N1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODg5NzcsImV4cCI6MjExMzM2NDk3N30.ydZUVeKhmlSdjClSxefrkgkNGUnpnG7c-k-ZpGXJkh4"
 );
 
 export default function CRMDashboard() {
